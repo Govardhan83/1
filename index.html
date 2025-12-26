@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I'm Sorry</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: #fafafa;
+      color: #111;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .page {
+      height: 100vh;
+      width: 100vw;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    /* PAGE 1 */
+    #sorry-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .sorry-text {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+      position: absolute;
+      max-width: 90%;
+    }
+
+    .sorry-text.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PAGE 2 */
+    .letter {
+      max-width: 800px;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* BUTTON */
+    .btn-container {
+      width: 100%;
+      padding-bottom: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    button {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      color: #555;
+      cursor: pointer;
+      padding: 10px 20px;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      color: #000;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="page active" id="page1">
+    <div id="sorry-container"></div>
+
+    <div class="btn-container">
+      <button onclick="goToPage2()">next →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <div class="letter">
+      <p>
+        Im sorry ,<br><br>
+
+        sorry for every trouble i have caused you namya<br>
+        dont think im a menace<br>
+        please , forgive me for what i was yesterday and aaj-dopher ko<br>
+        trust me , these fights b/w us will never ever change us<br>
+        its us namya at the end of the day<br>
+        no one else<br><br>
+
+        we know , we know ourself wayyyyy better then anyone<br>
+        its a learning lesson for me<br>
+        it genuinely thought me a lot of positive things to me<br>
+        i will definitely follow all that<br><br>
+
+        im sorry jaan :(<br><br>
+
+        at the end of the day , again MY LOVE FOR U WON , over anything , any bullshi**<br>
+        i did took a bit long time<br>
+        but here im again , forever with youuuuuuu~ !!!!!!!!<br><br>
+
+        once again meri JAAANE BAGUCHA , i am sorry (sobs*)
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const sorryTexts = [
+      "माफ़ कीजिए", "Lo siento", "Désolé", "Entschuldigung", "Mi dispiace",
+      "Desculpa", "Извини", "ごめんなさい", "미안해요", "آسف",
+      "对不起", "மன்னிக்கவும்", "క్షమించండి", "ಕ್ಷಮಿಸಿ", "ക്ഷമിക്കണം",
+      "দুঃখিত", "माफ करा", "માફ કરશો", "ਮਾਫ਼ ਕਰਨਾ", "معاف کیجئے",
+      "माफ गर्नुहोस्", "සමාවන්න", "ขอโทษ", "Xin lỗi", "Maaf",
+      "Maaf", "Özür dilerim", "ببخشید", "סליחה", "Συγγνώμη",
+      "Sorry", "Förlåt", "Unnskyld", "Undskyld", "Przepraszam",
+      "Promiň", "Sajnálom", "Îmi pare rău"
+    ];
+
+    const container = document.getElementById("sorry-container");
+    let index = 0;
+    let currentText = null;
+
+    function showNextSorry() {
+      if (currentText) {
+        currentText.classList.remove("show");
+      }
+
+      if (index >= sorryTexts.length) return;
+
+      const text = document.createElement("div");
+      text.className = "sorry-text";
+      text.innerText = sorryTexts[index];
+      container.appendChild(text);
+
+      requestAnimationFrame(() => {
+        text.classList.add("show");
+      });
+
+      currentText = text;
+      index++;
+
+      setTimeout(showNextSorry, 900);
+    }
+
+    showNextSorry();
+
+    function goToPage2() {
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
